@@ -1,0 +1,92 @@
+## Construction de vecteurs
+1. Create the vector v equal to (101 ; 102 ;... ; 112).
+```{r}
+v = seq(101, 112)
+v
+```
+
+2. Create the vector w of length 12 formed by four times the sequence of
+numbers (4 ; 6 ; 3).
+```{r}
+w = rep(c(4,6,3), 4)
+w
+```
+
+3. Create the vector x consisting of eight times the number 4, seven times
+the number 6 and five times the number 3.
+```{r}
+x = c(rep(4, 8), rep(6, 7), rep(3, 5))
+x
+```
+
+## More vectors
+1. Enter the weight variable containing the following 15 values : 28 ; 27, 5 ;
+27 ; 28 ; 30, 5 ; 30 ; 31 ; 29, 5 ; 30 ; 31 ; 31 ; 31, 5 ; 32 ; 30 ; 30, 5.
+```{r}
+weight = c(28,27,5,27,28,30,5,30,31,29,5,30,31,31,31,5,32,30,30,5)
+weight
+```
+
+2. Enter the variable weight1 containing the following 5 values : 40 ; 39 ; 41 ;
+37, 5 ; 43.
+```{r}
+weight1 = c(40,39,41,37,5, 43)
+weight1
+```
+
+3. Without redoing any entry, create the variable new.weight containing 20
+values : - the five values of weight1 repeated twice - and the last ten
+values of weight.
+```{r}
+new.weight = c(rep(weight1[1:5], 2), weight[-1:-10])
+print(length(new.weight))
+new.weight
+```
+
+4. Save, in your working directory, the new.weight variable in a sheet named
+”New Weight” of the Excel workbook ”Weight.xls”
+```{r}
+library("xlsx")
+```
+
+
+```{r}
+
+```
+
+## Imagination exercise
+1. Choose the names of 10 people and create the name vector containing
+them.
+```{r}
+name_vector <- c("Alice", "Bob", "Charlie", "David", "Eva", 
+                 "Frank", "Grace", "Hannah", "Ivy", "Jack")
+name_vector
+```
+
+2. Create the vector or age data table containing the ages of the previous
+10 people (between 20 and 60) and use the names of the people as the
+caption for the age vector or as the row name for the age data table.
+```{r}
+age_vector <- c(25, 32, 45, 28, 38, 50, 26, 33, 41, 29)
+
+# Assign names to the age vector
+names(age_vector) <- name_vector
+age_vector
+```
+
+3. Create the vector or weight data table containing the weight of the 10
+people (between 50 and 100 kg) again using the names of the people as
+the legend for this vector or as the name of the rows for this data table.
+
+4. Create the vector or size data table containing the height of the 10 people
+(between 1m60 and 2m) again using the names of the people as the
+caption for this vector or as the row name for this data table.
+5. Create the weight.lourds vector containing the weight of people over 80
+kg, again using the names of the people as the caption for this vector.
+6. Create the height.weight.high vector containing the height of people over
+80 kg, making sure to keep the name associated with each weight.
+7. Create the height.old.weight.high vector containing the height of people
+over 80 kg and over 30 years old, making sure to keep the name associated
+with each height. To answer this question, you can use the AND logical
+connector whose syntax is given in the problem below or in the help on
+logical operators accessible by typing the instruction

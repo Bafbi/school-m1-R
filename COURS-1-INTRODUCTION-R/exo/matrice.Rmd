@@ -1,0 +1,68 @@
+---
+title: "Patate"
+---
+
+```{r}
+library("Stat2Data")
+data("HousesNY")
+```
+
+Affecter le jeu de données ”HousesNY” `a une variable que vous nommerez
+”maisons prix N Y ”.
+```{r}
+maison_prix_ny <- as.matrix(HousesNY)
+```
+
+Renommer les noms des variables qui sont en anglais en attribuant des
+noms en francais.
+```{r}
+colnames(maison_prix_ny)<-c("Prix", "Lits", "Bain", "Taille", "Lot")
+
+maison_prix_ny
+```
+
+Aux USA, les superficie sont en square feet ou en 1 acres, convertisser les donnees en m2.
+```{r}
+maison_prix_ny[,"Taille"] = maison_prix_ny[,"Taille"] * 0.092903 * 1000
+maison_prix_ny[, "Lot"] = maison_prix_ny[, "Lot"] * 4046.86
+maison_prix_ny[, "Prix"] = maison_prix_ny[, "Prix"] * 0.9 * 1000
+
+maison_prix_ny
+
+```
+
+
+
+## Les op´erations sur les matrices
+  1. Quel est le prix moyen des maisons ?
+```{r}
+mean(maison_prix_ny[, "Prix"])
+```
+  
+  2. Quel est le prix de la maison le moins cher ? Quelles sont les caract´eris-
+tiques de cette maisons ?
+```{r}
+maison_prix_ny[maison_prix_ny[, "Prix"] == min(maison_prix_ny[, "Prix"])]
+```
+
+3. Quel est le prix de la maison la plus cher ?Quelles sont les caract´eristiques
+de cette maisons ?
+```{r}
+maison_prix_ny[maison_prix_ny[, "Prix"] == max(maison_prix_ny[, "Prix"])]
+```
+4. Afficher toutes les maisons dont le prix est inf´erieur `a 100000 euros ? Quel
+est leur nombre ?
+```{r}
+nrow(maison_prix_ny[maison_prix_ny[, "Prix"] < 100000,])
+```
+5. Afficher les maisons qui ont 3 salles de bain ?
+```{r}
+maison_prix_ny[maison_prix_ny[, "Bain"] == 3,]
+```
+
+6. Quel est le prix moyen, le nombre de chambre moyen, la taille moyenne
+et la superficie moyennes des maisons avec 3 salles de bain ?
+```{r}
+colMeans(maison_prix_ny[maison_prix_ny[, "Bain"] == 3,])
+```
+
